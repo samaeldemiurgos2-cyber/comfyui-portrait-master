@@ -20,15 +20,3 @@ soft
 flat
 elevated
 broad
-narrow
-small
-medium
-large
-prominent
-subtle
-natural
-sharp
-rounded
-angular
-strong
-delicate

@@ -30,8 +30,6 @@ silver
 gold
 bronze
 copper
-bronzed
-tan
 sun-kissed
 glowing
 radiant
@@ -57,8 +55,6 @@ narrow
 angular
 rounded
 sharp
-soft
-defined
 curved
 arched
 straight
@@ -68,14 +64,5 @@ muscular
 slender
 robust
 athletic
-soft
-rounded
-angular
-strong
-delicate
-arched
-curved
 thick
 thin
-defined
-soft

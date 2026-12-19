@@ -1,7 +1,7 @@
 [project]
 name = "comfyui-portrait-master"
 description = "ComfyUI Portrait Master. A node designed to help AI image creators to generate prompts for human portraits."
-version = "3.3.0"
+version = "4.0.0"
 license = { file = "LICENSE" }
 
 [project.urls]

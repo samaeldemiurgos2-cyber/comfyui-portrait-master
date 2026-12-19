@@ -16,11 +16,6 @@ delicate
 arched
 straight
 curved
-rounded
-angular
 thick
 thin
-natural
-defined
 bold
-soft

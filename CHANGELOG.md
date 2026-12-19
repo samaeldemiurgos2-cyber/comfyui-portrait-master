@@ -1,3 +1,11 @@
+## 19.12.2026 — 4.0.0
+
+- Added Portrait Master 4.0, a single node with a searchable section editor, live prompt preview, presets and three text outputs.
+- Added English and Italian interface dictionaries, with language-independent workflow values.
+- Added deterministic per-field random choices and explicit makeup colors in 4.0.
+- Removed repeated entries from nine shared option lists. Existing named selections remain valid; random results can change for the affected lists.
+- Preserved the original 3.x and 2.9.2 nodes. The [3.6.0 guide](PORTRAIT_MASTER_3.6.0.md) is now separate.
+
 ## 09.02.2026
 
 - Updated to version 3.6.0

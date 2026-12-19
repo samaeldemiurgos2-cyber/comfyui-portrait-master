@@ -1,12 +1,13 @@
 # PORTRAIT MASTER
 # Created by AI Wiz Art (Stefano Flore)
-# Version: 3.6.0
+# Version: 4.0.0
 # https://stefanoflore.it
 # https://ai-wiz.art
 
 import os
 import random
 import json
+from .v4 import PortraitMasterV4, build_catalog, register_routes
 from .legacy import PortraitMaster
 from .utils import pmReadTxt, applyWeight
 
@@ -780,7 +781,14 @@ class PortraitMasterPromptStyler:
         if add_extra_instructions: final_prompt += " Photorealistic, high resolution, dynamic lighting, intricate details."
         return (final_prompt,)
 
+WEB_DIRECTORY = "./web"
+
+build_catalog((PortraitMasterBaseCharacter, PortraitMasterSkinDetails, PortraitMasterStylePose,
+               PortraitMasterMakeup, PortraitMasterFaceGenerator, PortraitMasterPromptStyler))
+register_routes()
+
 NODE_CLASS_MAPPINGS = {
+    "PortraitMasterV4": PortraitMasterV4,
     "PortraitMasterBaseCharacter": PortraitMasterBaseCharacter,
     "PortraitMasterSkinDetails": PortraitMasterSkinDetails,
     "PortraitMasterStylePose": PortraitMasterStylePose,
@@ -791,6 +799,7 @@ NODE_CLASS_MAPPINGS = {
 }
 
 NODE_DISPLAY_NAME_MAPPINGS = {
+    "PortraitMasterV4": "Portrait Master 4.0",
     "PortraitMasterBaseCharacter": "Portrait Master: Base Character",
     "PortraitMasterSkinDetails": "Portrait Master: Skin Details",
     "PortraitMasterStylePose": "Portrait Master: Style & Pose",

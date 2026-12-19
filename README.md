@@ -1,275 +1,109 @@
-# ComfyUI Portrait Master
+# ComfyUI Portrait Master 4.0
 
-A comprehensive custom node for ComfyUI designed to help AI image creators generate detailed and professional prompts for human portraits. This powerful tool provides modular control over every aspect of portrait generation, from basic character features to advanced skin details and styling options.
+Build a portrait prompt in one ComfyUI node. Open the editor to change the subject, pose, lighting and style, then connect the text output you need. Portrait Master does not generate images or require a model, an LLM, an external service or additional Python packages.
 
-## 🌟 Features
+![Portrait Master 4.0 running in ComfyUI. The Light & style section and live preview are open; the Weighted output is connected to Preview as Text.](screenshot/portrait-master-4.0.png)
 
-### Modular Node System
-- **Portrait Master: Base Character** - Core character attributes (gender, age, nationality, body type, facial features)
-- **Portrait Master: Skin Details** - Advanced skin rendering controls (pores, imperfections, natural skin effects)
-- **Portrait Master: Style & Pose** - Lighting, poses, clothing, and artistic styles
-- **Portrait Master: Make-up** - Comprehensive makeup options with color controls
-- **Portrait Master: Face Generator** - Simplified face generation for quick results
-- **Portrait Master: Prompt Styler** - Converts weighted prompts to conversational style for modern models
+**Existing workflows:** The six [3.6.0 modular nodes](PORTRAIT_MASTER_3.6.0.md) and the [2.9.2 legacy node](PORTRAIT_MASTER_2.9.2.md) are still registered under their original names. Updating does not replace or convert them. To use the new editor, add **Portrait Master 4.0**.
 
-### Advanced Features
-- **Preset System** - Save and load your favorite configurations across all nodes
-- **Random Generation** - Built-in randomization for creative exploration
-- **Weight Control** - Fine-tune the influence of each parameter
-- **Nationality Mixing** - Blend multiple ethnicities with precise control
-- **Comprehensive Lists** - Over 1000+ options across all categories
+## Installation
 
-### Extensive Options Library
-- **192 Nationalities** - Complete global coverage
-- **65+ Artistic Styles** - From vintage photography to modern effects
-- **100+ Hair Styles** - Comprehensive hair options
-- **70+ Lighting Types** - Professional lighting setups
-- **87+ Model Poses** - Diverse pose library
-- **And much more** - Eyes, lips, makeup, clothing, expressions, and body types
+- **ComfyUI Manager:** search for `comfyui-portrait-master` by `florestefano1975` and install or update it. Check that the installed version is 4.0.0 or newer.
+- **Manual installation:** from your `ComfyUI/custom_nodes` directory, run `git clone https://github.com/florestefano1975/comfyui-portrait-master`. To update an existing checkout, run `git pull` in that checkout after backing up local changes.
 
-## 📋 Requirements
+Restart ComfyUI and refresh the browser. The editor ships with the node; no frontend build is needed. Use a current ComfyUI frontend with JavaScript extensions enabled. Tested with ComfyUI 0.49.0 and frontend 1.62.3, with both the classic canvas and Nodes 2.0.
 
-- **ComfyUI** - Latest version recommended
-- **Python 3.8+** - Required for ComfyUI
-- **Compatible Models** - Works with SD1.5, SDXL, Flux, and other modern checkpoints
-- **Optional Dependencies**:
-  - [ComfyUI Manager](https://github.com/ltdrdata/ComfyUI-Manager) - For easy installation
-  - [ComfyUI Prompt Control](https://github.com/asagi4/comfyui-prompt-control) - For nationality mixing syntax
+## Make a first portrait
 
-## 🚀 Installation
+1. Search for **Portrait Master 4.0** or open **AI WizArt → Portrait Master** in the node menu.
+2. Click **Open portrait editor**. Use the language selector at the top to switch between **English** and **Italian**. This changes labels, options and help, not the prompt language or saved values. The browser remembers the setting.
+3. Open **Presets**, choose **Studio portrait**, and click **Load**. New nodes otherwise start empty.
+4. In **Light & style**, adjust the light direction and weight. The sphere illustrates the direction, not the generated image. The live preview updates without queuing a workflow.
+5. Connect **Weighted** to **Preview as Text** to inspect the result, or to the text input of a suitable text encoder such as **CLIP Text Encode**. Convert the encoder's text widget to an input if needed. Run the workflow.
 
-### Method 1: ComfyUI Manager (Recommended)
-1. Open ComfyUI Manager
-2. Search for `florestefano1975` in the search bar
-3. Click the install button for "ComfyUI Portrait Master"
-4. Restart ComfyUI
+Edits apply immediately. Close the panel with **×**, **Esc** while editing, or the node button. Save the workflow to keep the settings and seed. Each node instance has its own configuration; the editor title shows its node ID.
 
-### Method 2: Manual Installation
-1. Navigate to your ComfyUI `custom_nodes` folder
-2. Open terminal/command prompt in this directory
-3. Run: `git clone https://github.com/florestefano1975/comfyui-portrait-master`
-4. Restart ComfyUI
+## Inputs and outputs
 
-### Method 3: Manual Update
-To update an existing installation:
-1. Navigate to the `comfyui-portrait-master` folder
-2. Run: `git pull`
-3. Restart ComfyUI
+| Input | Type | Use |
+| --- | --- | --- |
+| `text_in` | STRING, optional | Prepend text from another node to both positive outputs. |
+| `negative_in` | STRING, optional | Prepend text to the negative output. |
+| `seed` | INT | Controls random menu choices independently of the image sampler. |
+| `config` | STRING | JSON settings managed by the editor. Hidden on the canvas; available in API workflows. |
 
-**⚠️ Warning**: The update command will overwrite any custom modifications you've made to the files.
+| Output | Type | Use |
+| --- | --- | --- |
+| `weighted` | STRING | Tags with explicit weights for encoders that support them. |
+| `natural` | STRING | An English description using the selected narrative style without automatically generated weight syntax. |
+| `negative` | STRING | Connected negative input plus the negative text from the editor. Empty if neither is set. |
 
-## 📖 Usage Guide
+The preview selector only changes what you see and copy. All three outputs are always available. The preview uses the local editor values; upstream text and externally linked seed values are resolved when the workflow runs. Your free text is not translated or stripped of its own prompt syntax.
 
-### Basic Workflow
-1. **Add Base Character Node** - Start with [`PortraitMasterBaseCharacter`](nodes/base-character) for core features
-2. **Chain Additional Nodes** - Connect [`PortraitMasterSkinDetails`](nodes/skin-details), [`PortraitMasterStylePose`](nodes/style-pose), etc.
-3. **Configure Parameters** - Adjust sliders and dropdowns to your preferences
-4. **Connect to Prompt** - Link the final output to your [`CLIPTextEncode`](nodes/clip-text-encode) node
-5. **Generate** - Run your workflow to create detailed portrait prompts
+## Editor reference
 
-### Node Descriptions
+Search by translated label, field identifier (for example `iris_details`) or menu option (for example `85mm`). Clear the search or choose a section to return. On narrow screens, the section list becomes a dropdown. A green dot marks a value that differs from its default.
 
-#### Portrait Master: Base Character
-Controls fundamental character attributes:
-- **Shot Types**: Head portrait, full body, close-up, etc.
-- **Demographics**: Gender, age, nationality with mixing support
-- **Physical Features**: Body type, breast/butt size, facial features
-- **Hair & Beard**: Style, color, length options
-- **Facial Details**: Expression, face shape, asymmetry controls
+| Section | Controls |
+| --- | --- |
+| Identity | Gender, age, two nationalities, mix and appearance traits |
+| Face | Face shape, expression, asymmetry, cheekbones, jawline, nose and neck |
+| Proportions | Symmetry, proportions, balance, harmony and their weights |
+| Eyes & brows | Eye shape and color, brows, iris and pupil detail |
+| Hair & beard | Hairstyle, color, length, disheveled hair and beard |
+| Skin | Skin tone, texture, shine, pores, freckles, wrinkles and other details |
+| Lips & makeup | Lip features, two makeup styles and six individually enabled products with colors |
+| Body & clothing | Build, proportions and clothing |
+| Pose & camera | Pose, framing, camera angle, distance and lens |
+| Light & style | Light type and direction, background, two weighted styles and photorealism |
+| Front view | Shared subject controls and an optional frontal portrait profile |
+| Text & format | Narrative style, extra instructions, opening, additional, closing and negative text |
 
-#### Portrait Master: Skin Details
-Advanced skin rendering controls:
-- **Skin Quality**: Natural skin, bare face, washed/dried effects
-- **Details**: Skin pores, imperfections, acne, tanned skin
-- **Features**: Dimples, freckles, moles, wrinkles
-- **Eyes**: Detailed eye rendering, iris details, pupil shape
+- **Enabled** includes a section in the prompt. Disable it to omit its contribution while keeping its values. **Reset** restores that section's fields to defaults, including any shared fields.
+- **Front view** starts off. When enabled, it uses a frontal, symmetrical, neutral portrait with a white background and soft lighting instead of conflicting expression, symmetry, pose, framing, angle, distance, background and light settings. Its own nationality overrides the identity mix if specified. The other 13 fields are shared, not copies.
+- **Exclude** omits an option. A weight of zero omits the corresponding term. Light type and direction share a weight. A makeup color is used only when its product is enabled.
+- **Random** selects a value from the field's list. With the same seed, settings and lists, choices repeat. Press **+1** to try another seed. Changing one field does not reroll unrelated fields. This controls prompt text, not facial identity across generated images.
+- **Nationality mixing** uses `[first:second:mix]` in the weighted output when both are selected. Use a compatible parser such as [ComfyUI Prompt Control](https://github.com/asagi4/comfyui-prompt-control) for that syntax. Natural language names both without the syntax.
 
-#### Portrait Master: Style & Pose
-Environmental and artistic controls:
-- **Poses**: 87+ model poses from the pose library
-- **Clothing**: General clothing and female lingerie options
-- **Lighting**: 70+ professional lighting setups with direction control
-- **Styles**: 65+ artistic styles from vintage to modern
-- **Enhancement**: Photorealism improvement toggle
+## Presets and portability
 
-#### Portrait Master: Make-up
-Comprehensive makeup system:
-- **Styles**: Various makeup styles and color schemes
-- **Individual Elements**: Eyeshadow, eyeliner, mascara, blush, lipstick, lip gloss
-- **Color Control**: Specific makeup color selection
+The built-in presets are **Empty portrait**, **Studio portrait** and **Front view**. To save a custom preset, enter a name and click **Save**. Select a saved preset and click **Load** to restore its fields, enabled sections, frontal profile and seed. Built-in presets leave the seed unchanged. **Delete** removes a custom preset after confirmation.
 
-#### Portrait Master: Face Generator
-Simplified face generation for quick results:
-- **Optimized Settings**: Pre-configured for frontal, symmetrical faces
-- **Essential Controls**: Gender, age, nationality, basic features
-- **Clean Output**: Neutral expressions with professional lighting
+Custom presets and the language preference use local storage in the current browser profile and ComfyUI origin. Clearing site data removes them. A saved workflow embeds the node settings, not a reference to a preset. To move a portrait to another machine, share the workflow. The older nodes continue to use their own preset files.
 
-#### Portrait Master: Prompt Styler
-Converts traditional weighted prompts to conversational style:
-- **Style Options**: Descriptive, cinematic, illustrative, artistic, documentary, fashion
-- **Modern Compatibility**: Optimized for Flux, Sana, HiDream, and similar models
-- **Clean Conversion**: Removes SD1.5/SDXL weight syntax
+## Translation files
 
-## 🎛️ Preset System
+The interface dictionaries are UTF-8 JSON files. Edit the **values**, keeping the keys and structure stable:
 
-### Saving Presets
-1. Configure all parameters in a node to your desired settings
-2. Scroll to the `--- PRESETS ---` section at the bottom
-3. Enter a descriptive name in the `save_preset_as` field (e.g., "Cyberpunk Hero")
-4. Toggle `save_preset` to `True`
-5. Queue the prompt to save the preset
-6. Turn `save_preset` back to `False`
+- [English](web/i18n/en.json) and [Italian](web/i18n/it.json): `ui`, `sections`, `hints`, `fields` and `styles`.
+- [Italian option labels](web/i18n/it-options.json): maps the exact English strings in [lists/](lists/) to Italian. English uses the original list entries. Unmapped choices fall back to their original text.
 
-### Loading Presets
-1. Use the `load_preset` dropdown menu
-2. Select from your saved presets for that specific node
-3. Queue the prompt to apply the preset settings
+For example, to rename the editor button, change `ui.open` in each language file. For a new menu option, add the canonical English value to the appropriate list and its matching key to the Italian option dictionary. Restart ComfyUI after list changes and hard-refresh the browser after translation changes.
 
-### Preset Storage
-Presets are stored in [`comfyui-portrait-master/presets/`](presets/) with separate subdirectories for each node type:
-- [`presets/BaseCharacter/`](presets/BaseCharacter/)
-- [`presets/SkinDetails/`](presets/SkinDetails/)
-- [`presets/StylePose/`](presets/StylePose/)
-- [`presets/Makeup/`](presets/Makeup/)
-- [`presets/FaceGenerator/`](presets/FaceGenerator/)
+## API and verification
 
-## 🎲 Random Generation
+The ComfyUI class identifier is `PortraitMasterV4`. For API workflows, pass `seed` and a JSON-encoded **string** as `config`. An empty object (`"{}"`) is valid. The decoded settings have this form:
 
-Enable creative exploration with built-in randomization:
-- **Random Option**: Select "random 🎲" from any dropdown
-- **Seed Control**: Connect a seed input for reproducible randomization
-- **Weight Control**: Use sliders to control the influence of random selections
+```json
+{
+  "version": 4,
+  "values": {"gender": "Woman", "age": "34", "eyes_color": "Green", "light_type": "Soft Light", "light_weight": 1.15},
+  "disabled": ["skin"],
+  "front": false
+}
+```
 
-## 📊 Available Parameters
+Use `GET /api/portrait-master/v4/catalog` on your ComfyUI server for the field identifiers, canonical choices, defaults and section keys. `POST /api/portrait-master/v4/preview` accepts a JSON body with the same `config` string and numeric `seed`. It uses the same renderer as the node without executing the graph.
 
-### Core Parameters
-| Parameter | Description | Options |
-|-----------|-------------|---------|
-| [`shot`](lists/shot_list.txt) | Portrait framing type | 8 options (Head portrait, Full body, etc.) |
-| [`gender`](lists/gender_list.txt) | Character gender | Man, Woman |
-| [`age`](lists/age_list.txt) | Character age | Multiple age ranges |
-| [`nationality_1`](lists/nationality_list.txt) & [`nationality_2`](lists/nationality_list.txt) | Ethnicity options | 192 nationalities |
-| [`body_type`](lists/body_type_list.txt) | Body build | Multiple body types |
-| [`eyes_color`](lists/eyes_color_list.txt) | Eye color | 10+ color options |
-| [`hair_style`](lists/hair_style_list.txt) | Hairstyle | 100+ styles |
-| [`hair_color`](lists/hair_color_list.txt) | Hair color | 21 color options |
+Run `python -m unittest discover -s tests -v` from the repository root to check the renderer, field coverage, legacy registrations and translation keys.
 
-### Advanced Controls
-- **Weight Parameters**: Fine-tune influence with decimal precision (0.00-2.00)
-- **Nationality Mixing**: Blend ethnicities using `nationality_mix` slider (0.0-1.0)
-- **Facial Asymmetry**: Add realistic facial variations
-- **Skin Details**: Control pores, imperfections, and natural skin effects
-- **Lighting Direction**: Professional lighting setups with directional control
+## Troubleshooting
 
-## 🖼️ Model Pose Library
+- **Only the older nodes appear:** check the installed version and restart the server. Avoid installing two copies of the package.
+- **A raw configuration field appears instead of the editor button:** enable the frontend extension, update the ComfyUI frontend and hard-refresh the browser.
+- **An option is missing or invalid:** verify the original English spelling and capitalization in the list files. Restore a built-in preset if needed.
+- **A setting seems to have no effect:** check the section switch, weights, individual makeup switches and Front view. Use Preview as Text to see the final result with connected inputs.
 
-The [`model_pose`](lists/model_pose_list.txt) option provides 87+ predefined poses:
-- Disable ControlNet when using pose library
-- Adjust framing with the [`shot`](lists/shot_list.txt) parameter
-- Poses are optimized for portrait generation
+[Changelog](CHANGELOG.md) · [License](LICENSE) · [3.6.0 guide](PORTRAIT_MASTER_3.6.0.md) · [2.9.2 guide](PORTRAIT_MASTER_2.9.2.md)
 
-![Model Pose Library](screenshot/legacy/portrait-master-pose-library-2.2b.jpg)
-
-## 💡 Tips & Best Practices
-
-### Optimal Settings
-- **Skin Details**: High values may override shot settings - reduce if needed
-- **Eye Details**: Balance with shot type to avoid conflicts
-- **Negative Prompts**: Add `(closeup, close up, close-up:1.5)` if detail parameters interfere
-- **Model Selection**: Use high-quality checkpoints for best results
-
-### Recommended Models
-- **[FormulaXL 2.0](https://civitai.com/models/129922?modelVersionId=160525)** - Excellent for photorealistic portraits
-- **SDXL Models** - Generally provide superior portrait quality
-- **Flux Models** - Use with Prompt Styler for optimal results
-
-### Workflow Integration
-- **Compatible with [Prompt Composer](https://github.com/florestefano1975/comfyui-prompt-composer/)**
-- **Chain multiple Portrait Master nodes** for complex character creation
-- **Use presets** to maintain consistency across projects
-
-## 🔧 Troubleshooting
-
-### Common Issues
-
-**Node not appearing in ComfyUI**
-- Ensure ComfyUI is restarted after installation
-- Check that files are in the correct `custom_nodes` directory
-- Verify no Python errors in the console
-
-**Random options not working**
-- Connect a seed input to enable randomization
-- Ensure "random 🎲" is selected in dropdown menus
-- Check that the seed is properly connected
-
-**Preset system not working**
-- Verify write permissions in the ComfyUI directory
-- Check that the `presets` folder is created automatically
-- Ensure preset names don't contain invalid characters
-
-**Nationality mixing not working**
-- Install [ComfyUI Prompt Control](https://github.com/asagi4/comfyui-prompt-control) for full syntax support
-- Use the format: `[nationality_1:nationality_2:mix_value]`
-- This feature is experimental and may not work with all models
-
-**Output prompts too complex**
-- Use the Prompt Styler node to simplify for modern models
-- Reduce weight values for subtle effects
-- Set unused parameters to "-" to exclude them
-
-### Performance Issues
-- **Large workflows**: Consider using fewer nodes simultaneously
-- **Memory usage**: High detail settings may increase VRAM requirements
-- **Generation speed**: Complex prompts may slow down inference
-
-## 📝 Version History
-
-### Version 3.5.0 (Latest)
-- ✨ **New**: Face Generator node for simplified face creation
-- ✨ **Enhanced**: Base Character node with breast and butt size options
-- 🔧 **Improved**: Overall code performance and stability
-
-### Version 3.4.0
-- ✨ **New**: Comprehensive preset system across all nodes
-- ✨ **New**: Prompt Styler node for modern model compatibility
-- 🔄 **Restructured**: Split into five specialized modules
-- 🔧 **Improved**: Code optimization and performance enhancements
-
-### Previous Versions
-See [CHANGELOG.md](CHANGELOG.md) for complete version history.
-
-## 🤝 Contributing
-
-We welcome contributions to improve Portrait Master:
-- **Bug Reports**: Use GitHub Issues for bug reports
-- **Feature Requests**: Suggest new features via GitHub Issues
-- **Code Contributions**: Submit pull requests with improvements
-- **Documentation**: Help improve documentation and examples
-
-## 📄 License
-
-This project is licensed under the terms specified in the [LICENSE](LICENSE) file.
-
-## 💖 Support the Project
-
-If you find Portrait Master useful, please consider supporting the developer:
-
-**☕ [Support on Ko-fi](https://ko-fi.com/stefanoflore75)**
-
-Your support helps maintain and improve this project for the entire community.
-
-## 🔗 Related Projects
-
-- **[ComfyUI Prompt Composer](https://github.com/florestefano1975/comfyui-prompt-composer/)** - Advanced prompt composition tools
-- **[ComfyUI HiDiffusion](https://github.com/florestefano1975/ComfyUI-HiDiffusion/)** - High-resolution diffusion enhancements
-
-## 📚 Additional Resources
-
-- **[Legacy Documentation](PORTRAIT_MASTER_2.9.2.md)** - Documentation for Portrait Master 2.9.2
-- **[Example Workflows](workflow/)** - Sample workflows for different use cases
-- **[Developer Website](https://stefanoflore.it)** - More projects and resources
-
----
-
-**Created by [AI Wiz Art](https://ai-wiz.art) (Stefano Flore)**  
-**Version 3.5.0** | **[GitHub Repository](https://github.com/florestefano1975/comfyui-portrait-master)**
+Created by [AI Wiz Art](https://ai-wiz.art) (Stefano Flore) · [Support the project](https://ko-fi.com/stefanoflore75)
